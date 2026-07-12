@@ -1,0 +1,15 @@
+{
+  "name": "data-feed-integration",
+  "version": "1.0.0",
+  "description": "Real-time data feed integration and reporting pipeline",
+  "main": "fetchers/run_fetchers.js",
+  "scripts": {
+    "fetch": "node fetchers/run_fetchers.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

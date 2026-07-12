@@ -1,0 +1,47 @@
+# sources.yaml
+# Registering a new live data feed = adding an entry here + a small fetcher file.
+# Nothing in the pipeline or reporting code needs to change (this is what makes
+# the pipeline "modular and reusable across business domains").
+
+sources:
+  weather:
+    domain: "Operations / Environmental"
+    fetcher: "fetchers/weather_fetcher.js"
+    base_url: "https://api.open-meteo.com/v1/forecast"
+    params:
+      latitude: 22.5726     # Kolkata
+      longitude: 88.3639
+      current: "temperature_2m,relative_humidity_2m,wind_speed_10m"
+    schema: "WeatherReading"
+    poll_interval_minutes: 15
+    timeout_seconds: 8
+    max_retries: 3
+
+  forex:
+    domain: "Finance"
+    fetcher: "fetchers/forex_fetcher.js"
+    base_url: "https://api.frankfurter.app/latest"
+    params:
+      from: "USD"
+      to: "INR,EUR,GBP"
+    schema: "ForexReading"
+    poll_interval_minutes: 30
+    timeout_seconds: 8
+    max_retries: 3
+
+  crypto:
+    domain: "Markets"
+    fetcher: "fetchers/crypto_fetcher.js"
+    base_url: "https://api.coingecko.com/api/v3/simple/price"
+    params:
+      ids: "bitcoin,ethereum"
+      vs_currencies: "usd,inr"
+    schema: "CryptoReading"
+    poll_interval_minutes: 10
+    timeout_seconds: 8
+    max_retries: 3
+
+output:
+  normalized_dir: "pipeline/normalized"
+  report_dir: "reports/output"
+  log_dir: "logs"
